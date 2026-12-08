@@ -1,0 +1,316 @@
+diff --git a/trunk/proprietary/rt_wifi/rtpci/5.0.5.1/mt7615/embedded/common/cmm_profile.c b/trunk/proprietary/rt_wifi/rtpci/5.0.5.1/mt7615/embedded/common/cmm_profile.c
+index cc2e5a066..7d94adeb5 100644
+--- a/trunk/proprietary/rt_wifi/rtpci/5.0.5.1/mt7615/embedded/common/cmm_profile.c
++++ b/trunk/proprietary/rt_wifi/rtpci/5.0.5.1/mt7615/embedded/common/cmm_profile.c
+@@ -4257,10 +4257,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND1]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i]
++						pAd->CommonCfg.cPowerUpHt20[BAND1][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i] = 0;
++						pAd->CommonCfg.cPowerUpHt20[BAND1][i] = 0;
+ 				}
+ 
+ 				/* Band0 Parameter parsing (Phase II) */
+@@ -4270,10 +4270,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpHt20[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpHt20[BAND0][i] = 0;
+ 				}
+ 			} else {
+ 				/* parameter parsing */
+@@ -4282,10 +4282,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpHt20[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpHt20[BAND0][i] = 0;
+ 				}
+ 			}
+ #else
+@@ -4295,10 +4295,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 				(i < POWER_UP_CATEGORY_RATE_NUM);
+ 				value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpHt20[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpHt20[BAND0][i] = 0;
+ 				}
+ #endif /* DBDC_MODE */
+ 
+@@ -4353,10 +4353,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND1]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i]
++						pAd->CommonCfg.cPowerUpHt40[BAND1][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i] = 0;
++						pAd->CommonCfg.cPowerUpHt40[BAND1][i] = 0;
+ 				}
+ 
+ 				/* Band0 Parameter parsing (Phase II) */
+@@ -4366,10 +4366,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpHt40[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpHt40[BAND0][i] = 0;
+ 				}
+ 			} else {
+ 				/* parameter parsing */
+@@ -4378,10 +4378,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpHt40[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpHt40[BAND0][i] = 0;
+ 				}
+ 			}
+ #else
+@@ -4390,10 +4390,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 				(value) && (i < POWER_UP_CATEGORY_RATE_NUM);
+ 				value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpHt40[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpHt40[BAND0][i] = 0;
+ 				}
+ #endif /* DBDC_MODE */
+ 
+@@ -4448,10 +4448,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND1]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i]
++						pAd->CommonCfg.cPowerUpVht20[BAND1][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i] = 0;
++						pAd->CommonCfg.cPowerUpVht20[BAND1][i] = 0;
+ 				}
+ 
+ 				/* Band0 Parameter parsing (Phase II) */
+@@ -4461,10 +4461,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht20[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht20[BAND0][i] = 0;
+ 				}
+ 			} else {
+ 				/* parameter parsing */
+@@ -4473,10 +4473,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht20[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht20[BAND0][i] = 0;
+ 				}
+ 			}
+ #else
+@@ -4485,10 +4485,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 				(value) && (i < POWER_UP_CATEGORY_RATE_NUM);
+ 				value = rstrtok(NULL, ":"), i++) {
+ 				if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++					pAd->CommonCfg.cPowerUpVht20[BAND0][i]
+ 						= simple_strtol(value, 0, 10);
+ 				} else
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++					pAd->CommonCfg.cPowerUpVht20[BAND0][i] = 0;
+ 			}
+ #endif /* DBDC_MODE */
+ 
+@@ -4543,10 +4543,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND1]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i]
++						pAd->CommonCfg.cPowerUpVht40[BAND1][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i] = 0;
++						pAd->CommonCfg.cPowerUpVht40[BAND1][i] = 0;
+ 				}
+ 
+ 				/* Band0 Parameter parsing (Phase II) */
+@@ -4556,10 +4556,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht40[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht40[BAND0][i] = 0;
+ 				}
+ 			} else {
+ 				/* parameter parsing */
+@@ -4568,10 +4568,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht40[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht40[BAND0][i] = 0;
+ 				}
+ 			}
+ #else
+@@ -4580,10 +4580,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 				(value) && (i < POWER_UP_CATEGORY_RATE_NUM);
+ 				value = rstrtok(NULL, ":"), i++) {
+ 				if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++					pAd->CommonCfg.cPowerUpVht40[BAND0][i]
+ 						= simple_strtol(value, 0, 10);
+ 				} else
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++					pAd->CommonCfg.cPowerUpVht40[BAND0][i] = 0;
+ 			}
+ #endif /* DBDC_MODE */
+ 
+@@ -4638,10 +4638,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND1]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i]
++						pAd->CommonCfg.cPowerUpVht80[BAND1][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i] = 0;
++						pAd->CommonCfg.cPowerUpVht80[BAND1][i] = 0;
+ 				}
+ 
+ 				/* Band0 Parameter parsing (Phase II) */
+@@ -4651,10 +4651,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht80[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht80[BAND0][i] = 0;
+ 				}
+ 			} else {
+ 				/* parameter parsing */
+@@ -4663,10 +4663,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht80[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht80[BAND0][i] = 0;
+ 				}
+ 			}
+ #else
+@@ -4675,10 +4675,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 				(value) && (i < POWER_UP_CATEGORY_RATE_NUM);
+ 				value = rstrtok(NULL, ":"), i++) {
+ 				if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++					pAd->CommonCfg.cPowerUpVht80[BAND0][i]
+ 						= simple_strtol(value, 0, 10);
+ 				} else
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++					pAd->CommonCfg.cPowerUpVht80[BAND0][i] = 0;
+ 			}
+ #endif /* DBDC_MODE */
+ 
+@@ -4734,10 +4734,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND1]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i]
++						pAd->CommonCfg.cPowerUpVht160[BAND1][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND1][i] = 0;
++						pAd->CommonCfg.cPowerUpVht160[BAND1][i] = 0;
+ 				}
+ 
+ 				/* Band0 Parameter parsing (Phase II) */
+@@ -4747,10 +4747,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht160[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht160[BAND0][i] = 0;
+ 				}
+ 			} else {
+ 				/* parameter parsing */
+@@ -4759,10 +4759,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 					(i < POWER_UP_CATEGORY_RATE_NUM);
+ 					value = rstrtok(NULL, ":"), i++) {
+ 					if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++						pAd->CommonCfg.cPowerUpVht160[BAND0][i]
+ 							= simple_strtol(value, 0, 10);
+ 					} else
+-						pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++						pAd->CommonCfg.cPowerUpVht160[BAND0][i] = 0;
+ 				}
+ 			}
+ #else
+@@ -4771,10 +4771,10 @@ NDIS_STATUS	RTMPSetProfileParameters(
+ 				(value) && (i < POWER_UP_CATEGORY_RATE_NUM);
+ 				value = rstrtok(NULL, ":"), i++) {
+ 				if (pAd->CommonCfg.PowerUpenable[BAND0]) {
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i]
++					pAd->CommonCfg.cPowerUpVht160[BAND0][i]
+ 						= simple_strtol(value, 0, 10);
+ 				} else
+-					pAd->CommonCfg.cPowerUpCckOfdm[BAND0][i] = 0;
++					pAd->CommonCfg.cPowerUpVht160[BAND0][i] = 0;
+ 			}
+ #endif /* DBDC_MODE */
+ 
